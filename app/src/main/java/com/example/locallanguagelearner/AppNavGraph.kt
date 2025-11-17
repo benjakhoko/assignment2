@@ -1,49 +1,42 @@
-package com.example.locallanguagelearner.ui
+package com.example.locallanguagelearner.ui.navigation
 
 import androidx.compose.runtime.Composable
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.example.locallanguagelearner.ui.screens.HomeScreen
-import com.example.locallanguagelearner.ui.screens.LessonScreen
-import com.example.locallanguagelearner.ui.screens.QuizScreen
-import com.example.locallanguagelearner.ui.screens.SearchScreen
-import com.example.locallanguagelearner.ui.screens.SettingsScreen
+import androidx.navigation.navArgument
+import com.example.locallanguagelearner.ui.screens.*
 
 @Composable
 fun AppNavGraph() {
     val navController = rememberNavController()
 
-    NavHost(
-        navController = navController,
-        startDestination = "home"
-    ) {
-
-        // Home
+    NavHost(navController = navController, startDestination = "home") {
         composable("home") {
             HomeScreen(navController)
         }
-
-        // Lesson view
-        composable("lesson/{lessonId}") { entry ->
-            val lessonId = entry.arguments?.getString("lessonId") ?: ""
-            LessonScreen(lessonId, navController)
+        composable(
+            "lesson/{lessonId}",
+            arguments = listOf(navArgument("lessonId") { type = NavType.StringType })
+        ) { backStackEntry ->
+            val lessonId = backStackEntry.arguments?.getString("lessonId") ?: ""
+            LessonScreen(navController, lessonId)
         }
+        // ... inside your AppNavGraph composable ...
 
-        // Quiz
-        composable("quiz/{lessonId}") { entry ->
-            val lessonId = entry.arguments?.getString("lessonId") ?: ""
+        composable("quiz/{lessonId}",
+            arguments = listOf(navArgument("lessonId") { type = NavType.StringType })
+        ) { backStackEntry ->
+            // FIX: Extract the lessonId from the backStackEntry's arguments
+            val lessonId = backStackEntry.arguments?.getString("lessonId") ?: ""
+
+            // FIX: Pass the parameters in the correct order: lessonId, then navController
             QuizScreen(lessonId, navController)
         }
 
-        // Search screen
-        composable("search") {
-            SearchScreen(navController)
-        }
-
-        // Settings
-        composable("settings") {
-            SettingsScreen(navController)
-        }
+// ... rest of the file ...
+        composable("search") { SearchScreen(navController) }
+        composable("settings") { SettingsScreen(navController) }
     }
 }
