@@ -4,10 +4,11 @@ import android.content.Context
 import android.net.Uri
 import androidx.annotation.RawRes
 import androidx.media3.common.MediaItem
-import androidx.media3.datasource.RawResourceDataSource
+import androidx.media3.common.util.UnstableApi
 import androidx.media3.exoplayer.ExoPlayer
 import java.io.File
 
+@OptIn(UnstableApi::class)
 class AudioPlayer(private val context: Context) {
     private var player: ExoPlayer? = null
 
@@ -15,7 +16,7 @@ class AudioPlayer(private val context: Context) {
         if (player == null) {
             player = ExoPlayer.Builder(context).build()
         }
-        val mediaItem = MediaItem.fromUri(Uri.fromFile(File(path)))
+        val mediaItem = MediaItem.Builder().setUri(Uri.fromFile(File(path))).build()
         player?.setMediaItem(mediaItem)
         player?.prepare()
         player?.play()
@@ -25,7 +26,7 @@ class AudioPlayer(private val context: Context) {
         if (player == null) {
             player = ExoPlayer.Builder(context).build()
         }
-        val mediaItem = MediaItem.fromUri("asset:///$assetPath")
+        val mediaItem = MediaItem.Builder().setUri("asset:///$assetPath").build()
         player?.setMediaItem(mediaItem)
         player?.prepare()
         player?.play()
@@ -35,8 +36,9 @@ class AudioPlayer(private val context: Context) {
         if (player == null) {
             player = ExoPlayer.Builder(context).build()
         }
-        val uri = RawResourceDataSource.buildRawResourceUri(resId)
-        val mediaItem = MediaItem.fromUri(uri)
+        val packageName = context.packageName
+        val uri = Uri.parse("android.resource://$packageName/$resId")
+        val mediaItem = MediaItem.Builder().setUri(uri).build()
         player?.setMediaItem(mediaItem)
         player?.prepare()
         player?.play()
