@@ -1,4 +1,4 @@
-package com.example.locallanguagelearner.ui.screens
+package com.example.locallanguagelearner.screens
 
 import android.util.Log
 import androidx.compose.foundation.background

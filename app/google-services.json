@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "141466754394",
+    "project_id": "local-language-learner",
+    "storage_bucket": "local-language-learner.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:141466754394:android:a7f928df0a43dad9ebe763",
+        "android_client_info": {
+          "package_name": "com.example.locallanguagelearner"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCurnDAzhIPInnK-iP5_yS9dRqBod553Ic"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

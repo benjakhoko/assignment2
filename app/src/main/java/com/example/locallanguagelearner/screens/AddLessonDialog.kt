@@ -1,17 +1,15 @@
-package com.example.locallanguagelearner.ui.screens
+package com.example.locallanguagelearner.screens
 
 import android.Manifest
 import android.content.Context
 import android.content.pm.PackageManager
 import android.util.Log
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-// FIX 1: Import LocalContext
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
@@ -28,8 +26,6 @@ private const val TAG = "AddLessonDialog"
 fun AddLessonDialog(
     repo: LocalRepository,
     onClose: () -> Unit,
-    // The 'onCancel' parameter was removed from here as it's redundant.
-    // We will just use 'onClose' for all dismissal actions.
 ) {
     val ctx = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -54,12 +50,11 @@ fun AddLessonDialog(
         return ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
     }
 
-    val canSave by derivedStateOf {
+    val canSave by remember { derivedStateOf {
         newLessonTitle.isNotBlank()
-    }
+    } }
 
     AlertDialog(
-        // FIX 2: Use the provided 'onClose' function for dismiss actions.
         onDismissRequest = { onClose() },
         title = { Text("Create lesson") },
         text = {
@@ -113,7 +108,7 @@ fun AddLessonDialog(
                 Row {
                     Button(onClick = { wordRows.add("" to "") }) { Text("Add word") }
                     Spacer(modifier = Modifier.width(8.dp))
-                    if (wordRows.isNotEmpty()) Button(onClick = { wordRows.removeLast() }) { Text("Remove") }
+                    if (wordRows.isNotEmpty()) Button(onClick = { wordRows.removeAt(wordRows.lastIndex) }) { Text("Remove") }
                 }
 
                 Spacer(modifier = Modifier.height(12.dp))
@@ -136,7 +131,6 @@ fun AddLessonDialog(
                             try {
                                 r.start()
                                 recorder = r
-                                // The 'absolutePath' error resolves itself once other errors are fixed.
                                 recordedPath = file.absolutePath
                                 isRecording = true
                             } catch (e: Exception) {
@@ -167,10 +161,10 @@ fun AddLessonDialog(
         confirmButton = {
             TextButton(onClick = {
                 // build final ids/titles
-                val tId = if (newTopicId.isBlank()) newTopicTitle.replace("\\s+".toRegex(), "_").lowercase() else newTopicId
-                val tTitle = if (newTopicTitle.isBlank()) tId else newTopicTitle
-                val lId = if (newLessonId.isBlank()) newLessonTitle.replace("\\s+".toRegex(), "_").lowercase() else newLessonId
-                val lTitle = if (newLessonTitle.isBlank()) lId else newLessonTitle
+                val tId = newTopicId.ifBlank { newTopicTitle.replace("\\s+".toRegex(), "_").lowercase() }
+                val tTitle = newTopicTitle.ifBlank { tId }
+                val lId = newLessonId.ifBlank { newLessonTitle.replace("\\s+".toRegex(), "_").lowercase() }
+                val lTitle = newLessonTitle.ifBlank { lId }
 
                 // build items list
                 val items = wordRows.mapIndexed { idx, (w, tr) ->
@@ -204,7 +198,6 @@ fun AddLessonDialog(
             }
         },
         dismissButton = {
-            // FIX 3: Use 'onClose' for the cancel button as well.
             TextButton(onClick = { onClose() }) { Text("Cancel") }
         }
     )

@@ -1,5 +1,4 @@
-// app/src/main/java/com/example/locallanguagelearner/ui/screens/SearchScreen.kt
-package com.example.locallanguagelearner.ui.screens
+package com.example.locallanguagelearner.screens
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -18,6 +17,7 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.example.locallanguagelearner.data.LocalRepository
 import androidx.compose.ui.platform.LocalContext
+import com.example.locallanguagelearner.data.LessonItem
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -26,7 +26,7 @@ fun SearchScreen(navController: NavController) {
     val ctx = LocalContext.current
     val repo = remember { LocalRepository(ctx) }
 
-    var allItems by remember { mutableStateOf<List<com.example.locallanguagelearner.data.LessonItem>>(emptyList()) }
+    var allItems by remember { mutableStateOf<List<LessonItem>>(emptyList()) }
     var query by remember { mutableStateOf("") }
     val scope = rememberCoroutineScope()
 

@@ -1,4 +1,4 @@
-package com.example.locallanguagelearner.ui.screens
+package com.example.locallanguagelearner.screens
 
 
 import android.util.Log
@@ -11,19 +11,16 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.navigation.NavController
 import com.example.locallanguagelearner.audio.AudioPlayer
 import com.example.locallanguagelearner.data.LocalRepository
 import com.example.locallanguagelearner.data.LessonItem
-import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun LessonScreen(navController: NavController, lessonId: String) {
+fun LessonScreen(lessonId: String) {
     val ctx = LocalContext.current
     val repo = remember { LocalRepository(ctx) }
     val player = remember { AudioPlayer(ctx) }
-    val scope = rememberCoroutineScope()
 
     var loading by remember { mutableStateOf(true) }
     var error by remember { mutableStateOf<String?>(null) }

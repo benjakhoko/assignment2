@@ -1,5 +1,4 @@
-// app/src/main/java/com/example/locallanguagelearner/ui/screens/QuizScreen.kt
-package com.example.locallanguagelearner.ui.screens
+package com.example.locallanguagelearner.screens
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.Button
@@ -13,14 +12,15 @@ import androidx.navigation.NavController
 import com.example.locallanguagelearner.audio.AudioPlayer
 import com.example.locallanguagelearner.data.LocalRepository
 import androidx.compose.ui.platform.LocalContext
+import com.example.locallanguagelearner.data.Lesson
 import kotlinx.coroutines.launch
 
 @Composable
-fun QuizScreen(lessonId: String, navController: NavController) {
+fun QuizScreen(navController: NavController, lessonId: String) {
     val ctx = LocalContext.current
     val repo = remember { LocalRepository(ctx) }
     val player = remember { AudioPlayer(ctx) }
-    var lesson by remember { mutableStateOf<com.example.locallanguagelearner.data.Lesson?>(null) }
+    var lesson by remember { mutableStateOf<Lesson?>(null) }
     val scope = rememberCoroutineScope()
 
     LaunchedEffect(lessonId) {

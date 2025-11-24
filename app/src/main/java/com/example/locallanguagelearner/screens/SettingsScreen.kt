@@ -1,5 +1,4 @@
-// app/src/main/java/com/example/locallanguagelearner/ui/screens/SettingsScreen.kt
-package com.example.locallanguagelearner.ui.screens
+package com.example.locallanguagelearner.screens
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.Button

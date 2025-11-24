@@ -1,4 +1,4 @@
-package com.example.locallanguagelearner.ui.navigation
+package com.example.locallanguagelearner
 
 import androidx.compose.runtime.Composable
 import androidx.navigation.NavType
@@ -6,7 +6,11 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
-import com.example.locallanguagelearner.ui.screens.*
+import com.example.locallanguagelearner.screens.HomeScreen
+import com.example.locallanguagelearner.screens.LessonScreen
+import com.example.locallanguagelearner.screens.QuizScreen
+import com.example.locallanguagelearner.screens.SearchScreen
+import com.example.locallanguagelearner.screens.SettingsScreen
 
 @Composable
 fun AppNavGraph() {
@@ -14,29 +18,26 @@ fun AppNavGraph() {
 
     NavHost(navController = navController, startDestination = "home") {
         composable("home") {
-            HomeScreen(navController)
+            HomeScreen(navController = navController)
         }
+
         composable(
-            "lesson/{lessonId}",
+            route = "lesson/{lessonId}",
             arguments = listOf(navArgument("lessonId") { type = NavType.StringType })
         ) { backStackEntry ->
             val lessonId = backStackEntry.arguments?.getString("lessonId") ?: ""
-            LessonScreen(navController, lessonId)
+            LessonScreen(lessonId = lessonId)
         }
-        // ... inside your AppNavGraph composable ...
 
-        composable("quiz/{lessonId}",
+        composable(
+            route = "quiz/{lessonId}",
             arguments = listOf(navArgument("lessonId") { type = NavType.StringType })
         ) { backStackEntry ->
-            // FIX: Extract the lessonId from the backStackEntry's arguments
             val lessonId = backStackEntry.arguments?.getString("lessonId") ?: ""
-
-            // FIX: Pass the parameters in the correct order: lessonId, then navController
-            QuizScreen(lessonId, navController)
+            QuizScreen(navController = navController, lessonId = lessonId)
         }
 
-// ... rest of the file ...
-        composable("search") { SearchScreen(navController) }
-        composable("settings") { SettingsScreen(navController) }
+        composable("search") { SearchScreen(navController = navController) }
+        composable("settings") { SettingsScreen(navController = navController) }
     }
 }

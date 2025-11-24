@@ -1,89 +1,50 @@
 package com.example.locallanguagelearner.audio
 
 import android.content.Context
-import android.media.MediaPlayer
+import android.net.Uri
+import androidx.annotation.RawRes
+import androidx.media3.common.MediaItem
+import androidx.media3.datasource.RawResourceDataSource
+import androidx.media3.exoplayer.ExoPlayer
 import java.io.File
-import java.io.IOException
 
-/**
- * Simple MediaPlayer wrapper that supports:
- *  - Playing raw resources by resource id (R.raw.file)
- *  - Playing files from assets by asset path (e.g. "audio/hello.mp3")
- *  - Playing arbitrary file paths (e.g. recorded files)
- *
- * The class releases the previous player before starting a new one.
- */
 class AudioPlayer(private val context: Context) {
+    private var player: ExoPlayer? = null
 
-    private var player: MediaPlayer? = null
+    fun playFile(path: String) {
+        if (player == null) {
+            player = ExoPlayer.Builder(context).build()
+        }
+        val mediaItem = MediaItem.fromUri(Uri.fromFile(File(path)))
+        player?.setMediaItem(mediaItem)
+        player?.prepare()
+        player?.play()
+    }
 
-    @Synchronized
+    fun playFromAsset(assetPath: String) {
+        if (player == null) {
+            player = ExoPlayer.Builder(context).build()
+        }
+        val mediaItem = MediaItem.fromUri("asset:///$assetPath")
+        player?.setMediaItem(mediaItem)
+        player?.prepare()
+        player?.play()
+    }
+
+    fun playRaw(@RawRes resId: Int) {
+        if (player == null) {
+            player = ExoPlayer.Builder(context).build()
+        }
+        val uri = RawResourceDataSource.buildRawResourceUri(resId)
+        val mediaItem = MediaItem.fromUri(uri)
+        player?.setMediaItem(mediaItem)
+        player?.prepare()
+        player?.play()
+    }
+
     fun stop() {
-        try {
-            player?.reset()
-            player?.release()
-        } catch (_: Exception) { }
+        player?.stop()
+        player?.release()
         player = null
-    }
-
-    @Synchronized
-    fun playRaw(resId: Int, onComplete: (() -> Unit)? = null) {
-        stop()
-        try {
-            player = MediaPlayer.create(context, resId).apply {
-                setOnCompletionListener {
-                    onComplete?.invoke()
-                    stop()
-                }
-                start()
-            }
-        } catch (e: Exception) {
-            stop()
-        }
-    }
-
-    @Synchronized
-    fun playFromAsset(assetPath: String, onComplete: (() -> Unit)? = null) {
-        stop()
-        try {
-            val afd = context.assets.openFd(assetPath)
-            player = MediaPlayer().apply {
-                setDataSource(afd.fileDescriptor, afd.startOffset, afd.length)
-                prepare()
-                setOnCompletionListener {
-                    onComplete?.invoke()
-                    stop()
-                }
-                start()
-            }
-        } catch (e: IOException) {
-            stop()
-        } catch (e: Exception) {
-            stop()
-        }
-    }
-
-    /**
-     * Play an arbitrary file path (absolute file path).
-     * Useful for playing recorded files saved to cacheDir or filesDir.
-     */
-    @Synchronized
-    fun playFile(filePath: String, onComplete: (() -> Unit)? = null) {
-        stop()
-        try {
-            val f = File(filePath)
-            if (!f.exists()) return
-            player = MediaPlayer().apply {
-                setDataSource(filePath)
-                prepare()
-                setOnCompletionListener {
-                    onComplete?.invoke()
-                    stop()
-                }
-                start()
-            }
-        } catch (e: Exception) {
-            stop()
-        }
     }
 }
