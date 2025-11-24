@@ -23,6 +23,12 @@ fun QuizScreen(navController: NavController, lessonId: String) {
     var lesson by remember { mutableStateOf<Lesson?>(null) }
     val scope = rememberCoroutineScope()
 
+    DisposableEffect(Unit) {
+        onDispose {
+            player.stop()
+        }
+    }
+
     LaunchedEffect(lessonId) {
         scope.launch {
             try {

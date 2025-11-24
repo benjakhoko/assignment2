@@ -1,14 +1,16 @@
+@file:OptIn(UnstableApi::class)
+
 package com.example.locallanguagelearner.audio
 
 import android.content.Context
 import android.net.Uri
+import androidx.annotation.OptIn
 import androidx.annotation.RawRes
 import androidx.media3.common.MediaItem
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.exoplayer.ExoPlayer
 import java.io.File
 
-@OptIn(UnstableApi::class)
 class AudioPlayer(private val context: Context) {
     private var player: ExoPlayer? = null
 
