@@ -2,7 +2,7 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
-    id("org.jetbrains.kotlin.plugin.serialization") version "1.9.22" // or match your Kotlin version
+    id("org.jetbrains.kotlin.plugin.serialization") version "2.2.21" // or match your Kotlin version
     id("com.google.gms.google-services")
 
 }
@@ -62,11 +62,14 @@ dependencies {
 
     implementation(libs.androidx.room.ktx)
 
-    implementation("androidx.media3:media3-exoplayer:1.3.1")
-    implementation("androidx.media3:media3-ui:1.3.1")
-    implementation("androidx.media3:media3-session:1.3.1")
+    implementation(libs.media3.exoplayer)
+    implementation(libs.media3.ui)
+    implementation(libs.media3.session)
 
     implementation(libs.accompanist.permissions)
+
+    implementation(libs.mlkit.speech)
+    implementation(libs.mlkit.translate)
 
     // Tests
     testImplementation(libs.junit)
@@ -76,10 +79,9 @@ dependencies {
     androidTestImplementation(libs.androidx.ui.test.junit4)
 
     debugImplementation(libs.androidx.ui.tooling)
-    debugImplementation(libs.androidx.ui.test.manifest)
-    implementation(libs.material3)
+    implementation(libs.androidx.ui.test.manifest)
     implementation(libs.androidx.material.icons.extended)
     implementation(platform(libs.firebase.bom))
-    implementation("com.google.firebase:firebase-analytics")
+    implementation(libs.firebase.analytics)
 
 }

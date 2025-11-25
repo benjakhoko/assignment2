@@ -107,19 +107,7 @@
             { "id": "97", "word": "Wozizira", "translation": "Cold" },
             { "id": "98", "word": "Wodzaza", "translation": "Full" },
             { "id": "99", "word": "Wopanda", "translation": "Empty" },
-            { "id": "100", "word": "Mphamvu", "translation": "Strength" }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "chichewa_quiz",
-      "title": "Chichewa Quiz",
-      "lessons": [
-        {
-          "id": "chichewa_to_english_quiz_1",
-          "title": "Chichewa to English Quiz 1",
-          "items": [
+            { "id": "100", "word": "Mphamvu", "translation": "Strength" },
             { "id": "101", "word": "Kodi", "translation": "What" },
             { "id": "102", "word": "Liti", "translation": "When" },
             { "id": "103", "word": "Kuti", "translation": "Where" },
@@ -183,7 +171,7 @@
             { "id": "161", "word": "Chisangalalo", "translation": "Happiness" },
             { "id": "162", "word": "Chisoni", "translation": "Sadness" },
             { "id": "163", "word": "Mantha", "translation": "Fear" },
-            { "id": "1od": "164", "word": "Chikondi", "translation": "Love" },
+            { "id": "164", "word": "Chikondi", "translation": "Love" },
             { "id": "165", "word": "Ulemu", "translation": "Respect" },
             { "id": "166", "word": "Nzeru", "translation": "Wisdom" },
             { "id": "167", "word": "Chowonadi", "translation": "Truth" },

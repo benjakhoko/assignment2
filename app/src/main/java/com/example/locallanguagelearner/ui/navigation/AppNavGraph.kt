@@ -9,6 +9,7 @@ import androidx.navigation.navArgument
 import com.example.locallanguagelearner.screens.HomeScreen
 import com.example.locallanguagelearner.screens.LessonScreen
 import com.example.locallanguagelearner.screens.QuizScreen
+import com.example.locallanguagelearner.screens.RecordScreen
 import com.example.locallanguagelearner.screens.SearchScreen
 import com.example.locallanguagelearner.screens.SettingsScreen
 
@@ -38,7 +39,8 @@ fun AppNavGraph() {
             QuizScreen(navController = navController, lessonId = lessonId)
         }
 
-        composable("search") { SearchScreen(navController = navController) }
+        composable("search") { SearchScreen() }
         composable("settings") { SettingsScreen(navController = navController) }
+        composable("record") { RecordScreen() }
     }
 }

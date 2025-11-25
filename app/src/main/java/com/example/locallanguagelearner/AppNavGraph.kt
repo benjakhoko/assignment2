@@ -37,7 +37,7 @@ fun AppNavGraph() {
             QuizScreen(navController = navController, lessonId = lessonId)
         }
 
-        composable("search") { SearchScreen(navController = navController) }
+        composable("search") { SearchScreen() }
         composable("settings") { SettingsScreen(navController = navController) }
     }
 }
